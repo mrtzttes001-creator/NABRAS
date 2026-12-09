@@ -1,41 +1,23 @@
 "use strict";
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const vm = require("node:vm");
-const source = fs.readFileSync("analyzer.js", "utf8");
-const sandbox = { window: {}, URL };
-vm.runInNewContext(source, sandbox);
-const inspect = sandbox.window.NABRASAnalyzer.inspect;
-
-test("detects shortened and non-HTTPS links", () => {
-  const result = inspect("http://bit.ly/example", "link");
-  assert.ok(result.includes("reasonShort"));
-  assert.ok(result.includes("reasonHttp"));
-});
-
-test("detects bare domains without claiming they are malicious", () => {
-  const result = inspect("Please visit example.com for details", "message");
-  assert.ok(result.includes("reasonBareDomain"));
-  assert.equal(result.includes("reasonSensitive"), false);
-});
-
-test("detects requests for credentials and urgent pressure", () => {
-  const result = inspect("عاجل: أدخل كلمة المرور ورمز التحقق الآن", "message");
-  assert.ok(result.includes("reasonUrgency"));
-  assert.ok(result.includes("reasonSensitive"));
-});
-
-test("detects executable downloads and IP destinations", () => {
-  const result = inspect("http://192.0.2.10/download.apk", "link");
-  assert.ok(result.includes("reasonIp"));
-  assert.ok(result.includes("reasonExecutable"));
-});
-
-test("benign plain text produces no indicators", () => {
-  assert.equal(inspect("Hello, this is a normal note.", "message").length, 0);
-});
-
-test("input is bounded to 5000 characters", () => {
-  assert.equal(inspect("x".repeat(5000) + " urgent password", "message").length, 0);
-});
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const vm=require("node:vm");
+const source=fs.readFileSync("analyzer.js","utf8");
+const sandbox={window:{},URL};
+vm.runInNewContext(source,sandbox);
+const inspect=sandbox.window.NABRASAnalyzer.inspect;
+const codes=(text,type="link")=>inspect(text,type).findings.map(item=>item.code);
+test("detects shortened and non-HTTPS links",()=>{const found=codes("http://bit.ly/example");assert.ok(found.includes("reasonShort"));assert.ok(found.includes("reasonHttp"));});
+test("detects domains pasted without protocol",()=>assert.ok(codes("Visit example.com for details","message").includes("reasonBareDomain")));
+test("detects sensitive-data requests and urgency",()=>{const found=codes("عاجل: أدخل كلمة المرور ورمز التحقق الآن","message");assert.ok(found.includes("reasonUrgency"));assert.ok(found.includes("reasonSensitive"));});
+test("detects IP-based executable downloads",()=>{const found=codes("http://192.0.2.10/download.apk");assert.ok(found.includes("reasonIp"));assert.ok(found.includes("reasonExecutable"));});
+test("detects brand-lookalike domains",()=>assert.ok(codes("https://paypal-security.example.net").includes("reasonBrandLookalike")));
+test("detects dangerous active-content schemes",()=>assert.ok(codes("javascript:alert(1)").includes("reasonDangerousScheme")));
+test("detects embedded redirect parameters",()=>assert.ok(codes("https://example.com/?next=https://evil.example").includes("reasonRedirect")));
+test("detects unusual ports",()=>assert.ok(codes("https://example.com:8448/login").includes("reasonSuspiciousPort")));
+test("flags upfront employment fees",()=>assert.ok(codes("Pay a registration fee before interview","job").includes("reasonUpfrontFee")));
+test("flags extreme discounts and restrictive refunds",()=>{const found=codes("90% off today. No refunds.","shopping");assert.ok(found.includes("reasonExtremeDiscount"));assert.ok(found.includes("reasonNoRefund"));});
+test("normal text yields no signals",()=>assert.equal(inspect("Hello, this is a normal note.","message").findings.length,0));
+test("score is bounded and groups combined signals",()=>{const result=inspect("Urgent: password http://bit.ly/a");assert.ok(result.score>0&&result.score<=100);assert.equal(result.level,"high");});
+test("input is bounded to 5000 characters",()=>{const result=inspect("x".repeat(5000)+" urgent password","message");assert.equal(result.findings.length,0);assert.equal(result.inputLength,5000);});
