@@ -21,3 +21,25 @@ test("flags extreme discounts and restrictive refunds",()=>{const found=codes("9
 test("normal text yields no signals",()=>assert.equal(inspect("Hello, this is a normal note.","message").findings.length,0));
 test("score is bounded and groups combined signals",()=>{const result=inspect("Urgent: password http://bit.ly/a");assert.ok(result.score>0&&result.score<=100);assert.equal(result.level,"high");});
 test("input is bounded to 5000 characters",()=>{const result=inspect("x".repeat(5000)+" urgent password","message");assert.equal(result.findings.length,0);assert.equal(result.inputLength,5000);});
+
+const htmlSource=fs.readFileSync("index.html","utf8");
+const appSource=fs.readFileSync("app.js","utf8");
+const engineSource=fs.readFileSync("analyzer.js","utf8");
+test("page loads analyzer before the interface controller",()=>{
+ assert.ok(htmlSource.indexOf('src="analyzer.js"')>=0);
+ assert.ok(htmlSource.indexOf('src="analyzer.js"')<htmlSource.indexOf('src="app.js"'));
+});
+test("all controller DOM references exist in the page",()=>{
+ const ids=[...appSource.matchAll(/\$\("([^"]+)"\)/g)].map(match=>match[1]);
+ for(const id of new Set(ids))assert.ok(htmlSource.includes('id="'+id+'"'),"Missing element: "+id);
+});
+test("every analyzer finding has a user-facing translation",()=>{
+ const findingCodes=[...engineSource.matchAll(/add\("(reason[A-Z]\w*)"/g)].map(match=>match[1]);
+ for(const code of new Set(findingCodes))assert.ok(appSource.includes(code+":"),"Missing translation: "+code);
+});
+test("script markup contains no escaped newline separator",()=>{
+ assert.equal(htmlSource.includes("\\n  <script src=\"app.js\""),false);
+});
+test("known official brand domain is not marked as a lookalike",()=>{
+ assert.equal(codes("https://paypal.com").includes("reasonBrandLookalike"),false);
+});
