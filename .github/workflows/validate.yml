@@ -23,7 +23,7 @@ jobs:
           test -s styles.css
           test -s app.js
           test -s README.md
-      - name: Check unsafe HTML insertion is absent
+      - name: Run analyzer unit tests\n        run: node --test tests/*.test.js\n      - name: Check unsafe HTML insertion is absent
         run: |
           if grep -nE 'innerHTML[[:space:]]*=' app.js; then
             echo "Unexpected dynamic HTML insertion found"
