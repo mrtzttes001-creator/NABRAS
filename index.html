@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="analyzer.js" defer></script>\n  <script src="app.js" defer></script>
+  <script src="analyzer.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
@@ -35,15 +36,15 @@
           <button class="type-tab" type="button" data-type="job"><span>▣</span><span data-i18n="job">عرض عمل</span></button>
           <button class="type-tab" type="button" data-type="shopping"><span>◇</span><span data-i18n="shopping">عرض شراء</span></button>
         </div>
-        <label class="input-label" for="contentInput" data-i18n="inputLabel">الصق الرابط الذي تريد التحقق منه</label>
+        <label class="input-label" id="inputLabel" for="contentInput" data-i18n="inputLabel">الصق الرابط الذي تريد التحقق منه</label>
         <textarea id="contentInput" maxlength="5000" rows="5" placeholder="https://example.com" spellcheck="false"></textarea>
         <div class="input-meta"><span id="charCount">0 / 5000</span><span data-i18n="noOpen">لن نفتح الرابط تلقائياً</span></div>
-        <button class="primary-btn" id="analyzeBtn" type="button"><span data-i18n="analyze">ابدأ التحقق</span><span aria-hidden="true">←</span></button>
+        <div class="action-row"><button class="primary-btn" id="analyzeBtn" type="button"><span data-i18n="analyze">ابدأ التحقق</span><span aria-hidden="true">←</span></button><button class="secondary-btn" id="clearBtn" type="button">مسح</button></div>
         <p class="form-error" id="formError" role="alert" hidden></p>
         <div class="result-panel" id="resultPanel" aria-live="polite" hidden>
-          <div class="result-top"><span class="result-symbol" id="resultSymbol">!</span><div><small data-i18n="preliminary">قراءة أولية للمؤشرات</small><h3 id="resultTitle"></h3></div><span class="result-label" id="resultLabel"></span></div>
+          <div class="result-top"><span class="result-symbol" id="resultSymbol">!</span><div><small data-i18n="preliminary">تحليل محلي أولي</small><h3 id="resultTitle"></h3></div><span class="result-label" id="resultLabel"></span></div><div class="result-stats"><div><small>عدد المؤشرات</small><strong id="resultCount">0</strong></div><div><small>مجموع المؤشرات</small><strong id="resultScore">0/100</strong></div><div><small>المستوى</small><strong id="resultLevel">—</strong></div></div>
           <p id="resultSummary"></p><ul id="resultReasons"></ul>
-          <div class="result-advice" id="resultAdvice"></div>
+          <div class="result-advice" id="resultAdvice"></div><div class="copy-row"><button class="copy-result-btn" id="copyResultBtn" type="button">نسخ التقرير</button><span id="copyStatus" role="status"></span></div>
           <small class="disclaimer" data-i18n="disclaimer">هذه نتيجة تجريبية مبنية على قواعد أولية داخل المتصفح. لا تتصل بقواعد تهديدات مباشرة ولا تثبت سلامة المحتوى أو خطورته.</small>
         </div>
         <div class="card-foot"><span class="lock">▣</span><span data-i18n="privacyShort">لا ترسل كلمات مرور أو بيانات مالية أو معلومات شخصية حساسة.</span></div>
