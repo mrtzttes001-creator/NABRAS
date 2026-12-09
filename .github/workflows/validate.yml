@@ -25,6 +25,8 @@ jobs:
           test -s styles.css
           test -s app.js
           test -s README.md
+          test -s analyzer.js
+          test -s tests/analyzer.test.js
       - name: Run analyzer unit tests
         run: node --test tests/*.test.js
       - name: Check unsafe HTML insertion is absent
