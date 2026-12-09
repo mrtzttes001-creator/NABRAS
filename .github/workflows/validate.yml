@@ -1,0 +1,31 @@
+name: Validate NABRAS
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Check required project files
+        run: |
+          test -s index.html
+          test -s styles.css
+          test -s app.js
+          test -s README.md
+      - name: Check unsafe HTML insertion is absent
+        run: |
+          if grep -nE 'innerHTML[[:space:]]*=' app.js; then
+            echo "Unexpected dynamic HTML insertion found"
+            exit 1
+          fi
