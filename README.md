@@ -1,39 +1,34 @@
 # NABRAS | نَبْراس
 
-**Your Digital Safety Companion** — a global, privacy-conscious product concept that helps people understand warning signals in links, messages and online offers.
+**Your Digital Safety Companion** — a privacy-first awareness tool for understanding warning signals in links, messages, job offers and shopping offers.
 
-## Current MVP
+## Current version
 
-This repository currently contains a responsive, bilingual (Arabic/English) front-end prototype.
+- Responsive Arabic/English interface.
+- Working browser-side checker with a dedicated, tested analysis module.
+- URL parsing for explicit URLs and bare domains.
+- Detection of URL shorteners, non-HTTPS links, IP destinations, suspicious user-info, punycode/international domains, executable downloads, lookalike brand domains, unusual ports and redirect parameters.
+- Context rules for urgency, credential requests, payment pressure, job fees, generic job email providers, extreme discounts and restrictive refund claims.
+- Explainable findings, indicator score, severity grouping and copyable report.
+- Clear/reset controls and keyboard shortcut (Ctrl/Command + Enter).
+- No account, server, external API call or automatic link opening.
 
-- Link, message, job-offer and shopping-offer input modes.
-- Local, rule-based signal checks in the browser.
-- Clear explanations and cautious recommendations.
-- No account, server, external API or data submission.
-- Responsive desktop and mobile layouts.
+## Important limitations
 
-## Improved local analysis\n\nThe local rules now recognize explicit and bare domains, shortened links, non-HTTPS URLs, IP-based destinations, URL user-info tricks, punycode domains, executable download links, urgency language and requests for sensitive data. These are explainable indicators only; they can produce false positives and false negatives. Automated Node.js tests cover representative benign and suspicious examples.\n\n## Important limitations
+NABRAS is an educational heuristic checker, not a production malware scanner or live reputation service. The score aggregates local indicators; it is not a probability that fraud or malware exists. False positives and false negatives are possible. The checker does not visit URLs, inspect page contents, verify ownership, scan downloaded files or query live threat intelligence.
 
-This is **not a production security scanner**. The current checks are heuristic demonstrations only. They do not query live threat-intelligence feeds, visit or crawl URLs, verify sender identities, scan files, or prove that a link or offer is safe or malicious. A result with no detected signals must never be interpreted as a safety guarantee.
-
-Do not submit passwords, payment details, one-time codes or sensitive personal information.
+Never enter passwords, payment details, one-time codes or sensitive personal data. Verify important claims through an official channel found independently.
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or package installation is required.
+Open \`index.html\` in a modern browser. No build step or package installation is required.
 
-## Project principles
+## Validation
 
-1. Explain evidence and uncertainty; never promise absolute safety.
-2. Minimize collection and retention of user-submitted content.
-3. Keep untrusted input out of executable HTML.
-4. Require human confirmation for consequential actions.
-5. Add live scanning only after server-side security, privacy and abuse controls are designed and tested.
+\`\`\`bash
+node --check app.js
+node --check analyzer.js
+node --test tests/*.test.js
+\`\`\`
 
-## Next engineering milestones
-
-- Automated static checks and accessibility review.
-- Threat-intelligence provider evaluation and server-side URL analysis.
-- Privacy and data-retention design.
-- Test corpus with benign, malicious and ambiguous examples.
-- Production monitoring, rate limiting and abuse prevention.
+GitHub Actions runs the same checks on pushes and pull requests.
