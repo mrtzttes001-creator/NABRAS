@@ -10,7 +10,7 @@
  const copyButton=$("copyResultBtn"),copyStatus=$("copyStatus");
  const i18n={
  ar:{
-  eyebrow:"وعيٌ رقمي يبدأ بخطوة",headline:["قبل أن تثق،","تحقّق."],lead:"افهم الإشارات خلف الروابط والرسائل والعروض الرقمية. نَبْراس يساعدك على التمهّل، ورؤية ما يستحق الانتباه قبل اتخاذ القرار.",trust:"تحليل توعوي يشرح المؤشرات — وليس ضماناً مطلقاً للأمان.",
+  eyebrow:"وعيٌ رقمي يبدأ بخطوة",headline:["تصفّح العالم الرقمي","بثقة."],lead:"تحقّق من الروابط والرسائل والعروض قبل اتخاذ القرار.",trust:"تحليل توعوي يشرح المؤشرات — وليس ضماناً مطلقاً للأمان.",
   scanKicker:"مساحة التحقق",scanTitle:"ما الذي تريد فحصه؟",link:"رابط",message:"رسالة",job:"عرض عمل",shopping:"عرض شراء",
   inputLabel:{link:"الصق الرابط الذي تريد التحقق منه",message:"الصق الرسالة التي تريد تحليلها",job:"الصق تفاصيل عرض العمل",shopping:"الصق تفاصيل العرض أو المتجر"},
   noOpen:"لن نفتح الرابط تلقائياً",analyze:"ابدأ التحقق",clear:"مسح",copy:"نسخ التقرير",copied:"تم نسخ التقرير.",copyFailed:"تعذر النسخ تلقائياً؛ انسخ التقرير يدوياً.",preliminary:"تحليل محلي أولي",
@@ -46,7 +46,7 @@
   }
  },
  en:{
-  eyebrow:"Digital awareness starts with one step",headline:["Before you trust,","verify."],lead:"Understand the signals behind links, messages and online offers. NABRAS helps you pause and see what deserves attention before you decide.",trust:"An educational assessment of signals — not an absolute safety guarantee.",
+  eyebrow:"Digital awareness starts with one step",headline:["Explore the digital world","with confidence."],lead:"Check links, messages and offers before you make a decision.",trust:"An educational assessment of signals — not an absolute safety guarantee.",
   scanKicker:"Verification space",scanTitle:"What would you like to check?",link:"Link",message:"Message",job:"Job offer",shopping:"Shopping offer",
   inputLabel:{link:"Paste the link you want to check",message:"Paste the message you want to analyse",job:"Paste the job offer details",shopping:"Paste the offer or store details"},
   noOpen:"Links are never opened automatically",analyze:"Check now",clear:"Clear",copy:"Copy report",copied:"Report copied.",copyFailed:"Automatic copy failed; copy the report manually.",preliminary:"Preliminary local analysis",
@@ -129,7 +129,7 @@
   if(value.length>5000){error.textContent=i18n[language].long;error.hidden=false;return;}
   try{
    if(!window.NABRASAnalyzer||typeof window.NABRASAnalyzer.inspect!=="function")throw new Error("engine_missing");
-   currentResult=window.NABRASAnalyzer.inspect(value,currentType);renderResult();
+   currentResult=window.NABRASAnalyzer.inspect(value,currentType);renderResult();addActivity(value,currentResult);
    panel.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
   }catch(_){error.textContent=i18n[language].missingEngine;error.hidden=false;}
  }
@@ -144,5 +144,24 @@
    copyStatus.textContent=i18n[language].copied;
   }catch(_){copyStatus.textContent=i18n[language].copyFailed;}
  });
+
+ const activityList=$("activityList"),activityEmpty=$("activityEmpty");
+ function addActivity(value,result){
+  if(!activityList||!activityEmpty)return;
+  activityEmpty.hidden=true;
+  const row=document.createElement("div");row.className="activity-row";
+  const label=document.createElement("strong");label.textContent=value.replace(/\\s+/g," ").slice(0,62);
+  const kind=document.createElement("span");kind.className="activity-kind";kind.textContent=({link:"رابط",message:"رسالة",job:"عرض عمل",shopping:"عرض شراء"})[currentType]||currentType;
+  const status=document.createElement("span");status.className="activity-status "+(result.level==="none"||result.level==="low"?"safe":result.level==="critical"||result.level==="high"?"danger":"warn");status.textContent=({none:"لا مؤشرات واضحة",low:"مؤشرات محدودة",caution:"يحتاج مراجعة",high:"مؤشرات مرتفعة",critical:"مؤشرات شديدة"})[result.level];
+  row.append(label,kind,status);activityList.prepend(row);while(activityList.children.length>5)activityList.lastElementChild.remove();
+ }
+ document.querySelectorAll(".category-card").forEach(card=>card.addEventListener("click",()=>{
+  const tab=document.querySelector('.type-tab[data-type="'+card.dataset.type+'"]');
+  if(tab)tab.click();$("scanner").scrollIntoView({behavior:"smooth",block:"center"});input.focus();
+ }));
+ const menuToggle=$("menuToggle"),sidebar=$("sidebar"),scrim=$("mobileScrim");
+ function closeMenu(){sidebar.classList.remove("open");scrim.classList.remove("show");menuToggle.setAttribute("aria-expanded","false");}
+ menuToggle.addEventListener("click",()=>{const open=!sidebar.classList.contains("open");sidebar.classList.toggle("open",open);scrim.classList.toggle("show",open);menuToggle.setAttribute("aria-expanded",String(open));});
+ scrim.addEventListener("click",closeMenu);sidebar.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
  $("year").textContent=new Date().getFullYear();$("charCount").textContent=input.value.length+" / 5000";setLanguage();
 })();
