@@ -12,7 +12,7 @@ This repository currently contains a responsive, bilingual (Arabic/English) fron
 - No account, server, external API or data submission.
 - Responsive desktop and mobile layouts.
 
-## Important limitations
+## Improved local analysis\n\nThe local rules now recognize explicit and bare domains, shortened links, non-HTTPS URLs, IP-based destinations, URL user-info tricks, punycode domains, executable download links, urgency language and requests for sensitive data. These are explainable indicators only; they can produce false positives and false negatives. Automated Node.js tests cover representative benign and suspicious examples.\n\n## Important limitations
 
 This is **not a production security scanner**. The current checks are heuristic demonstrations only. They do not query live threat-intelligence feeds, visit or crawl URLs, verify sender identities, scan files, or prove that a link or offer is safe or malicious. A result with no detected signals must never be interpreted as a safety guarantee.
 
