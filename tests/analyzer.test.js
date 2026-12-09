@@ -43,3 +43,25 @@ test("script markup contains no escaped newline separator",()=>{
 test("known official brand domain is not marked as a lookalike",()=>{
  assert.equal(codes("https://paypal.com").includes("reasonBrandLookalike"),false);
 });
+
+const page=htmlSource;
+const dashboardCss=fs.readFileSync("styles.css","utf8");
+test("dashboard contains a right-side navigation and mobile menu",()=>{
+ assert.ok(page.includes('class="sidebar"'));
+ assert.ok(page.includes('id="menuToggle"'));
+ assert.ok(page.includes('id="mobileScrim"'));
+});
+test("dashboard keeps all four working checker categories",()=>{
+ for(const type of ["link","message","job","shopping"])assert.ok(page.includes('data-type="'+type+'"'));
+ assert.ok(appSource.includes('document.querySelectorAll(".category-card")'));
+});
+test("dashboard includes live activity instead of fabricated sample checks",()=>{
+ assert.ok(page.includes('id="activityList"'));
+ assert.ok(page.includes('id="activityEmpty"'));
+ assert.ok(appSource.includes("function addActivity"));
+});
+test("responsive breakpoints cover desktop, tablet and phone widths",()=>{
+ assert.ok(dashboardCss.includes("@media(max-width:1150px)"));
+ assert.ok(dashboardCss.includes("@media(max-width:850px)"));
+ assert.ok(dashboardCss.includes("@media(max-width:600px)"));
+});
