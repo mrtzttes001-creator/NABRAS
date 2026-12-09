@@ -1,68 +1,72 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071426">
-  <meta name="description" content="نَبْراس يساعدك على فهم مؤشرات الخطر في الروابط والرسائل والعروض الرقمية.">
-  <title>نَبْراس | رفيقك للثقة الرقمية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="analyzer.js" defer></script>
-  <script src="app.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071d3a"><meta name="description" content="نَبْراس — منصة للتحقق التوعوي من الروابط والرسائل والعروض الرقمية.">
+<title>نَبْراس | تصفّح العالم الرقمي بثقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script src="analyzer.js" defer></script><script src="app.js" defer></script>
 </head>
-<body>
-  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="نَبْراس الصفحة الرئيسية"><span class="brand-mark">ن</span><span><strong>نَبْراس</strong><small>NABRAS</small></span></a>
-    <nav class="nav-links" aria-label="التنقل"><a href="#how">كيف يعمل</a><a href="#privacy">الخصوصية</a><a href="#about">عن نَبْراس</a></nav>
-    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN <span>↗</span></button>
-  </header>
-  <main>
-    <section class="hero" id="about">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">وعيٌ رقمي يبدأ بخطوة</span></div>
-        <h1 data-i18n="headline">قبل أن تثق،<br><em>تحقّق.</em></h1>
-        <p class="hero-lead" data-i18n="lead">افهم الإشارات خلف الروابط والرسائل والعروض الرقمية. نَبْراس يساعدك على التمهّل، ورؤية ما يستحق الانتباه قبل اتخاذ القرار.</p>
-        <div class="trust-note"><span class="shield-mini">✓</span><span data-i18n="trust">تحليل توعوي يشرح المؤشرات — وليس ضماناً مطلقاً للأمان.</span></div>
-      </div>
-      <div class="scan-card" id="scanner">
-        <div class="scan-card-head"><div><span class="section-kicker" data-i18n="scanKicker">مساحة التحقق</span><h2 data-i18n="scanTitle">ما الذي تريد فحصه؟</h2></div><span class="scan-icon">⌁</span></div>
-        <div class="type-tabs" role="group" aria-label="نوع المحتوى">
-          <button class="type-tab active" type="button" data-type="link"><span>↗</span><span data-i18n="link">رابط</span></button>
-          <button class="type-tab" type="button" data-type="message"><span>▤</span><span data-i18n="message">رسالة</span></button>
-          <button class="type-tab" type="button" data-type="job"><span>▣</span><span data-i18n="job">عرض عمل</span></button>
-          <button class="type-tab" type="button" data-type="shopping"><span>◇</span><span data-i18n="shopping">عرض شراء</span></button>
-        </div>
-        <label class="input-label" id="inputLabel" for="contentInput" data-i18n="inputLabel">الصق الرابط الذي تريد التحقق منه</label>
-        <textarea id="contentInput" maxlength="5000" rows="5" placeholder="https://example.com" spellcheck="false"></textarea>
-        <div class="input-meta"><span id="charCount">0 / 5000</span><span data-i18n="noOpen">لن نفتح الرابط تلقائياً</span></div>
-        <div class="action-row"><button class="primary-btn" id="analyzeBtn" type="button"><span data-i18n="analyze">ابدأ التحقق</span><span aria-hidden="true">←</span></button><button class="secondary-btn" id="clearBtn" type="button">مسح</button></div>
-        <p class="form-error" id="formError" role="alert" hidden></p>
-        <div class="result-panel" id="resultPanel" aria-live="polite" hidden>
-          <div class="result-top"><span class="result-symbol" id="resultSymbol">!</span><div><small data-i18n="preliminary">تحليل محلي أولي</small><h3 id="resultTitle"></h3></div><span class="result-label" id="resultLabel"></span></div><div class="result-stats"><div><small>عدد المؤشرات</small><strong id="resultCount">0</strong></div><div><small>مجموع المؤشرات</small><strong id="resultScore">0/100</strong></div><div><small>المستوى</small><strong id="resultLevel">—</strong></div></div>
-          <p id="resultSummary"></p><ul id="resultReasons"></ul>
-          <div class="result-advice" id="resultAdvice"></div><div class="copy-row"><button class="copy-result-btn" id="copyResultBtn" type="button">نسخ التقرير</button><span id="copyStatus" role="status"></span></div>
-          <small class="disclaimer" data-i18n="disclaimer">هذه نتيجة تجريبية مبنية على قواعد أولية داخل المتصفح. لا تتصل بقواعد تهديدات مباشرة ولا تثبت سلامة المحتوى أو خطورته.</small>
-        </div>
-        <div class="card-foot"><span class="lock">▣</span><span data-i18n="privacyShort">لا ترسل كلمات مرور أو بيانات مالية أو معلومات شخصية حساسة.</span></div>
-      </div>
-    </section>
-    <section class="metrics" aria-label="مبادئ نَبْراس">
-      <div><strong>01</strong><span data-i18n="metric1">افهم قبل أن تضغط</span></div><div><strong>02</strong><span data-i18n="metric2">أسباب واضحة لا أحكام غامضة</span></div><div><strong>03</strong><span data-i18n="metric3">خصوصيتك جزء من الأمان</span></div>
-    </section>
-    <section class="how-section" id="how">
-      <div class="section-heading"><span class="section-kicker" data-i18n="howKicker">ببساطة ووضوح</span><h2 data-i18n="howTitle">ثلاث خطوات لاتخاذ قرار أوعى.</h2></div>
-      <div class="steps">
-        <article class="step"><span class="step-no">01</span><div class="step-icon">⌘</div><h3 data-i18n="step1Title">شارك المحتوى</h3><p data-i18n="step1Text">أدخل رابطاً أو رسالة أو تفاصيل عرض تريد فهمه.</p></article>
-        <article class="step"><span class="step-no">02</span><div class="step-icon">⌕</div><h3 data-i18n="step2Title">افهم الإشارات</h3><p data-i18n="step2Text">راجع مؤشرات تستحق الانتباه والأسباب التي تقف خلفها.</p></article>
-        <article class="step"><span class="step-no">03</span><div class="step-icon">↗</div><h3 data-i18n="step3Title">اختر بحذر</h3><p data-i18n="step3Text">استخدم التوصيات واتخذ قرارك بعد التحقق من المصدر.</p></article>
-      </div>
-    </section>
-    <section class="privacy-section" id="privacy"><div class="privacy-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="privacy-shield">ن</div></div><div><span class="section-kicker" data-i18n="privacyKicker">الثقة تبدأ من هنا</span><h2 data-i18n="privacyTitle">الأمان لا يكتمل<br><em>دون الخصوصية.</em></h2><p data-i18n="privacyText">نَبْراس مصمم ليطلب أقل قدر ممكن من البيانات. النسخة التجريبية الحالية تحلل ما تدخله محلياً في متصفحك ولا ترسله إلى خادم.</p><a class="text-link" href="#scanner" data-i18n="tryNow">جرّب مساحة التحقق ←</a></div></section>
-  </main>
-  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">ن</span><span><strong>نَبْراس</strong><small>NABRAS</small></span></a><p data-i18n="footer">وعي رقمي أوضح. قرارات أكثر أماناً.</p><span>© <span id="year"></span> NABRAS</span></footer>
-</body>
-</html>
+<body class="dashboard-body">
+<aside class="sidebar" id="sidebar">
+ <a class="side-brand" href="#home"><span class="brand-shield">✓</span><span><strong>NABRAS</strong><b>نَبْراس</b></span></a>
+ <nav class="side-nav" aria-label="التنقل الرئيسي">
+  <a class="side-link active" href="#home"><span>⌂</span><b>الرئيسية</b></a>
+  <a class="side-link" href="#scanner"><span>⌕</span><b>فحص جديد</b></a>
+  <a class="side-link" href="#activity"><span>◷</span><b>سجل الفحوصات</b></a>
+  <a class="side-link" href="#alerts"><span>♧</span><b>التنبيهات</b><i class="notice-count">2</i></a>
+  <a class="side-link" href="#settings"><span>⚙</span><b>الإعدادات</b></a>
+ </nav>
+ <div class="sidebar-world" aria-hidden="true"><div class="world-glow">🌐</div><span>معاً نحو عالم<br>أكثر أماناً</span></div>
+ <div class="side-foot"><span class="online-dot"></span> الفحص المحلي متاح</div>
+</aside>
+<div class="mobile-scrim" id="mobileScrim"></div>
+<div class="dashboard-main" id="home">
+ <header class="utility-bar">
+  <button class="mobile-menu" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  <div class="utility-left"><span class="avatar">م</span><span class="welcome-small">مساحة التحقق الرقمية</span></div>
+  <button class="lang-toggle" id="langToggle" type="button">EN ↗</button>
+ </header>
+ <main class="dashboard-content">
+  <section class="welcome-hero">
+   <div class="hero-map" aria-hidden="true"><div class="map-grid"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-big-shield">✓</div><span class="map-point point-one"></span><span class="map-point point-two"></span><span class="map-point point-three"></span></div>
+   <div class="welcome-copy"><span class="welcome-eyebrow"><i></i> رفيقك للثقة الرقمية</span><h1 data-i18n="headline">تصفّح العالم الرقمي<br><em>بثقة.</em></h1><p data-i18n="lead">تحقّق من الروابط والرسائل والعروض قبل اتخاذ القرار.</p><span class="hero-underline"></span></div>
+  </section>
+  <section class="quick-scan" id="scanner" aria-label="مساحة التحقق">
+   <div class="quick-scan-icon">↗</div>
+   <div class="quick-input-wrap">
+    <label class="visually-hidden" id="inputLabel" for="contentInput">الصق رابطاً أو رسالة تريد التحقق منها</label>
+    <textarea id="contentInput" rows="1" maxlength="5000" placeholder="الصق رابطاً أو رسالة تريد التحقق منها..." spellcheck="false"></textarea>
+   </div>
+   <button class="primary-btn" id="analyzeBtn" type="button"><span data-i18n="analyze">ابدأ الفحص</span><span>⌕</span></button>
+   <div class="quick-meta"><span id="charCount">0 / 5000</span><span data-i18n="noOpen">لن نفتح الرابط تلقائياً</span></div>
+   <div class="form-error" id="formError" role="alert" hidden></div>
+  </section>
+  <section class="category-grid" aria-label="أنواع الفحص">
+   <button class="category-card" type="button" data-type="link"><span class="category-icon link-icon">↗</span><span><strong>فحص الروابط</strong><small>تأكد من سلامة الروابط</small></span><i>‹</i></button>
+   <button class="category-card" type="button" data-type="message"><span class="category-icon message-icon">•••</span><span><strong>تحليل الرسائل</strong><small>احمِ نفسك من الاحتيال</small></span><i>‹</i></button>
+   <button class="category-card" type="button" data-type="job"><span class="category-icon job-icon">▣</span><span><strong>عروض العمل</strong><small>اكتشف الوظائف الوهمية</small></span><i>‹</i></button>
+   <button class="category-card" type="button" data-type="shopping"><span class="category-icon shop-icon">♙</span><span><strong>المتاجر الإلكترونية</strong><small>تحقق من العروض والمتاجر</small></span><i>‹</i></button>
+  </section>
+  <section class="result-panel" id="resultPanel" aria-live="polite" hidden>
+   <div class="result-top"><span class="result-symbol" id="resultSymbol">!</span><div><small data-i18n="preliminary">تحليل محلي أولي</small><h3 id="resultTitle"></h3></div><span class="result-label" id="resultLabel"></span></div>
+   <div class="result-stats"><div><small>عدد المؤشرات</small><strong id="resultCount">0</strong></div><div><small>مجموع المؤشرات</small><strong id="resultScore">0/100</strong></div><div><small>المستوى</small><strong id="resultLevel">—</strong></div></div>
+   <p id="resultSummary"></p><ul id="resultReasons"></ul><div class="result-advice" id="resultAdvice"></div>
+   <div class="copy-row"><button class="copy-result-btn" id="copyResultBtn" type="button">نسخ التقرير</button><button class="copy-result-btn clear-btn" id="clearBtn" type="button">مسح الفحص</button><span id="copyStatus" role="status"></span></div>
+   <small class="disclaimer" data-i18n="disclaimer">هذه نتيجة توعوية أولية ولا تثبت سلامة المحتوى.</small>
+  </section>
+  <section class="lower-grid">
+   <div class="activity-panel" id="activity">
+    <div class="panel-heading"><div><span class="panel-kicker">متابعة نشاطك</span><h2>النشاط الأخير</h2></div><span class="clock-icon">◷</span></div>
+    <div class="activity-empty" id="activityEmpty"><span>◷</span><strong>لا توجد فحوصات في هذه الجلسة</strong><small>ستظهر هنا نتائج الفحوصات التي تجريها الآن.</small></div>
+    <div class="activity-list" id="activityList" aria-live="polite"></div>
+    <a class="activity-link" href="#scanner">ابدأ فحصاً جديداً <span>←</span></a>
+   </div>
+   <aside class="tip-panel" id="alerts"><div class="tip-bulb">♧</div><span class="panel-kicker">معلومة مهمة</span><h2>تذكّر دائماً</h2><p>نتائج الفحص مؤشرات مساعدة وليست ضماناً للسلامة. تحقّق من المصدر الرسمي قبل مشاركة بياناتك.</p><a href="#privacy">اعرف المزيد <span>←</span></a></aside>
+  </section>
+  <section class="privacy-strip" id="privacy"><span>⌑</span><p><strong>خصوصيتك أولاً</strong> — التحليل الحالي يعمل داخل متصفحك ولا يرسل النص الذي تدخله إلى خادم.</p></section>
+  <footer class="dashboard-footer"><span>© <span id="year"></span> NABRAS</span><span>وعي رقمي أوضح. قرارات أكثر أماناً.</span></footer>
+ </main>
+</div>
+</body></html>
